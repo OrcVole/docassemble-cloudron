@@ -57,11 +57,11 @@ cfg_after=$(ex 'sha256sum < /app/data/config/config.yml' | cut -c1-64)
     || bad "secrets changed across restart"
 [ "$cfg_before" = "$cfg_after" ] && pass "config.yml: unchanged across restart (sha256 ${cfg_after:0:12}; first-boot write did not repeat)" \
     || bad "config.yml changed across restart (${cfg_before:0:12} -> ${cfg_after:0:12})"
-X
 
-# 5. Logs clean at idle.
+# 5. Logs clean at idle. The one line excused by its whole shape is the Redis addon's own, which its
+# server prints into the app's log at every start.
 sleep "${IDLE_SECONDS:-180}"
-noise=$($CLI logs --app "$APP" --lines 600 2>/dev/null | grep -E 'Traceback|EACCES|Permission denied|FATAL|exited: .*not expected|Connection refused' | grep -v 'curl: (7)' | tail -5)
+noise=$($CLI logs --app "$APP" --lines 600 2>/dev/null | grep -E 'Traceback|EACCES|Permission denied|FATAL|exited: .*not expected|Connection refused' | grep -v 'curl: (7)' | grep -vE ':M .* # Failed to write PID file: Permission denied$' | tail -5)
 [ -z "$noise" ] && pass "logs: clean over ${IDLE_SECONDS:-180}s idle" || bad "logs: ${noise}"
 
 exit $fail

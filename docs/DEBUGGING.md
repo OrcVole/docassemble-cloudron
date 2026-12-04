@@ -12,6 +12,31 @@
   on every start; the start log says which (`owned-config: refreshed ...`).
 - **Secrets:** `/app/data/.secrets` (`secretkey` decrypts stored answers; never delete it).
 
+## Gate evidence, 0.1.1 (docassemble 1.10.16, base 6.0.2), 2026-12-04
+
+Image `ghcr.io/orcvole/docassemble-cloudron@sha256:d32e1df94df0b1aeef2f0968119581ffc31b11a0c108fbfa24799cb92a9775ea`,
+image id `sha256:37d159d04b4e39d048eeb9c76d8a7f63cd2ed9e480b487f43579849c5420236e`. Gates 0 to 4 ran on that
+image loaded directly into a test Cloudron 10.2.1 and confirmed there as the running image; after the push
+the registry digest was pulled on the same server and gave the same image id.
+
+| Gate | Result |
+|---|---|
+| local proofs | proof 1 (background PDF and OCR) and proof 2 (add-on from `/app/data`) pass; no Traceback or FATAL |
+| 0 | `test/gate0.sh` passes on a fresh install (health, 7 programs, secrets and `config.yml` unchanged across a restart, logs clean over 180 s) |
+| 1 | `test/gate1.py`, 11 of 11, on a fresh install, after the update and after the restore |
+| 2 | `test/gate2.sh` passes: PDF, OCR, add-on, DOCX through unoserver, mail, file round trip, live help |
+| 3 update | from the published 0.1.0 with an add-on installed: secrets identical, row and file counts unchanged except one new `package` row (upstream's new dependency `lazy-importer`), `config.yml` changed only by the refreshed `ldap login`, add-on still imported, proof 1 passes |
+| 3 restore | in place: writes made after the backup rolled back (files 8 to 6, sessions 5 to 4, uploads 7 to 5); secrets identical |
+| 4 | idle 1,882 MiB; under 8 clients for 6 minutes 622 sessions completed, 0 failed; peak 3,431 MiB of 4,608 (anon 2,160, file 288); `memory.events` max 0, no OOM kill, no swap |
+
+The peak is 74% of the cap against 69% on 0.1.0; anonymous memory after the load is about the same
+(2,160 against 2,190 MiB) and the difference in what is left is mostly reclaimable file cache (288
+against 76 MiB), so `memoryLimit` stays at 4.5 GiB.
+
+`test/gate0.sh` was corrected in this release: a stray line tried to run `X`, and the log check now
+excuses the one line the Redis addon prints into the app's log at each of its starts (0.1.0 prints it
+too).
+
 ## Gate evidence, 0.1.0 (docassemble 1.10.15), 2026-11-07
 
 Image `ghcr.io/orcvole/docassemble-cloudron@sha256:2a10dc4b0d5b0d9bec720dbaf9d27739a436bb880e46aec059b81fd063fbc5a1`

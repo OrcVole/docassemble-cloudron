@@ -4,6 +4,21 @@ Anonymised. Box-specific detail lives in the maintainer's local notes, not here.
 
 ---
 
+## 2026-12-04: 0.1.1, docassemble 1.10.16 on base 6.0.2
+
+**Changed:** upstream 1.10.15 to 1.10.16; `cloudron/base` 6.0.1 to 6.0.2; ADR 0010 (API key
+permissions are read consistently); `test/gate0.sh` corrected. Large dependency moves in upstream:
+Celery 5.6 to 5.7, kombu 5.6 to 5.7, redis 8.1 to 8.2, cachetools 7 to 8; new `lazy-importer`.
+
+**Validated:** gates 0 to 4, see DEBUGGING.md. All four earlier build patches matched their blocks
+unchanged. Gate 4 was re-run because of the Celery and kombu moves (ADR 0005, ADR 0009): 0 failures
+in 622 sessions.
+
+**Learned:** switching a feed-installed test app to a directly loaded image needs
+`cloudron update --force`, and an uninstall prunes the loaded image.
+
+---
+
 ## 2026-11-07 (evening): gate ladder 0 to 4 on a test Cloudron 10.1.6
 
 Four candidates of 0.1.0; every finding below landed before the final one

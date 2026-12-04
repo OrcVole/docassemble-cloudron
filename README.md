@@ -1,13 +1,13 @@
 # Docassemble for Cloudron
 
-> **Status: 0.1.0 published** (docassemble 1.10.15). Install on Cloudron 10 from the community
+> **Status: 0.1.1 published** (docassemble 1.10.16). Install on Cloudron 10 from the community
 > versions feed: `https://raw.githubusercontent.com/OrcVole/docassemble-cloudron/main/CloudronVersions.json`
 > (App Store, then "Install from URL"; or `cloudron install --versions-url <that URL>`). The gate
 > evidence behind this release is in [`docs/DEBUGGING.md`](docs/DEBUGGING.md).
 
 [Docassemble](https://docassemble.org) (MIT) runs guided interviews written in YAML and Python that
 produce letters, forms and PDFs. It is widely used in legal aid. This package runs docassemble
-**1.10.15** on Cloudron, built from `cloudron/base` and docassemble's published Python packages.
+**1.10.16** on Cloudron, built from `cloudron/base` and docassemble's published Python packages.
 
 ## How it is built
 

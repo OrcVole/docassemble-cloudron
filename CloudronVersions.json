@@ -74,6 +74,80 @@
             "creationDate": "Sat, 07 Nov 2026 17:25:02 GMT",
             "ts": 1794072302000,
             "publishState": "published"
+        },
+        "0.1.1": {
+            "manifest": {
+                "id": "io.github.orcvole.docassemble",
+                "title": "Docassemble",
+                "tagline": "Guided interviews that assemble letters, forms and PDFs",
+                "description": "<upstream>1.10.16</upstream>\n\nDocassemble runs guided interviews that ask people questions and assemble letters, forms and PDFs from\ntheir answers. Interviews are written in YAML with optional Python, and authored in the built-in\nPlayground. It is widely used by legal aid organisations and courts.\n\nThis package runs docassemble on Cloudron's own PostgreSQL, Redis, mail and sign-in. Your\nconfiguration, uploaded files and add-on packages live with the app's data and are included in\nCloudron backups.\n\n**Who can run code.** Docassemble interviews can contain Python. Anyone with a developer or\nadministrator account can write and run that code in the Playground, and it runs with the same access\nas the app itself, which includes every stored answer and account in this app's database. People who\nonly answer interviews cannot run code. Give developer and administrator roles only to people you\nwould trust with all of this app's data.\n",
+                "changelog": "* Upstream docassemble 1.10.15 to 1.10.16: upgraded Python dependencies (all but nltk), CodeMirror and jQuery.\n* If you installed third-party Python packages, upstream warns that you may meet dependency conflicts and that interviews may need updating.\n* Base image cloudron/base 6.0.2.\n* Package patch: API key permissions are now read consistently.\n",
+                "postInstallMessage": "This app has its own administrator account, separate from your Cloudron account. Its email address\nis `admin@` followed by this app's domain, and its password is generated for this install and kept in\n`/app/data/.secrets/admin-password` (the checklist shows how to read it). Sign in with it first, then\nchange the password.\n\nCloudron users can sign in with their Cloudron email address and password. They start as ordinary users;\nan administrator decides who becomes a developer.\n\n### Developer accounts can see everything this app holds\n\nDocassemble interviews are written in YAML and Python, and the Playground is where authors write and\ntest them. That Python runs inside this app with the same access as docassemble itself. In practice,\nan interview author can read:\n\n- every user's stored interview answers and account details, because the code can use the app's own\n  database connection;\n- uploaded files; and\n- the app's mail settings.\n\nIt cannot reach other apps' databases, because Cloudron gives each app its own. Like any code on the\nserver, it can make network requests.\n\nNone of this applies to the people who answer your interviews: they only ever run what an author has\npublished. It applies to accounts with the **developer** or **administrator** role, and to any add-on\npackage an administrator installs.\n\nSo: give developer and administrator roles only to people you would trust with all of this app's\ndata, install add-on packages only from sources you trust, and use a separate docassemble app if you\nneed authors who should not see each other's users.\n",
+                "icon": "file://logo.png",
+                "version": "0.1.1",
+                "upstreamVersion": "1.10.16",
+                "httpPort": 8000,
+                "healthCheckPath": "/healthz",
+                "memoryLimit": 4831838208,
+                "addons": {
+                    "localstorage": {},
+                    "postgresql": {},
+                    "redis": {},
+                    "ldap": {},
+                    "sendmail": {
+                        "supportsDisplayName": true
+                    },
+                    "scheduler": {
+                        "hourly": {
+                            "schedule": "7 * * * *",
+                            "command": "/app/code/bin/cron.sh hourly"
+                        },
+                        "daily": {
+                            "schedule": "25 4 * * *",
+                            "command": "/app/code/bin/cron.sh daily"
+                        },
+                        "weekly": {
+                            "schedule": "47 4 * * 0",
+                            "command": "/app/code/bin/cron.sh weekly"
+                        },
+                        "monthly": {
+                            "schedule": "52 4 1 * *",
+                            "command": "/app/code/bin/cron.sh monthly"
+                        }
+                    }
+                },
+                "optionalSso": true,
+                "tags": [
+                    "legal",
+                    "forms",
+                    "documents",
+                    "interviews",
+                    "pdf"
+                ],
+                "website": "https://docassemble.org",
+                "documentationUrl": "https://github.com/OrcVole/docassemble-cloudron",
+                "packagerName": "OrcVole",
+                "packageUrl": "https://github.com/OrcVole/docassemble-cloudron",
+                "packagerUrl": "https://github.com/OrcVole",
+                "manifestVersion": 2,
+                "minBoxVersion": "10.0.0",
+                "checklist": {
+                    "admin-password": {
+                        "message": "Sign in as the docassemble administrator: the email is `admin@` followed by this app's domain, and the password is in `/app/data/.secrets/admin-password` (open a Terminal for this app with the `>_` button and run `cat /app/data/.secrets/admin-password`). Change the password after signing in."
+                    },
+                    "roles": {
+                        "message": "Cloudron users sign in with their Cloudron email address and start as ordinary users. Give the developer or administrator role only to people you would trust with all of this app's data (see the post-install notes)."
+                    }
+                },
+                "iconUrl": "https://raw.githubusercontent.com/OrcVole/docassemble-cloudron/main/logo.png",
+                "mediaLinks": [
+                    "https://raw.githubusercontent.com/OrcVole/docassemble-cloudron/main/screenshots/interview.png"
+                ],
+                "dockerImage": "ghcr.io/orcvole/docassemble-cloudron@sha256:d32e1df94df0b1aeef2f0968119581ffc31b11a0c108fbfa24799cb92a9775ea"
+            },
+            "creationDate": "Fri, 04 Dec 2026 02:33:13 GMT",
+            "ts": 1796351593000,
+            "publishState": "published"
         }
     }
 }

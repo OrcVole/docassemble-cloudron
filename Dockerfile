@@ -5,13 +5,13 @@
 #            only /app/code is copied across, so no compiler ships.
 # The single bump point for an upstream release is DA_VERSION (mirrored as upstreamVersion).
 
-ARG DA_VERSION=1.10.15
+ARG DA_VERSION=1.10.16
 ARG PY_VERSION=3.15.2
 
 FROM ghcr.io/astral-sh/uv:0.13.7@sha256:96f40d3904aad8d0bd010539001d36c8e2188b981e1334471a90c4a1d93bb490 AS uv
 
 # ---------------------------------------------------------------------------------------------------
-FROM docker.io/cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee AS builder
+FROM docker.io/cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b AS builder
 ARG DA_VERSION
 ARG PY_VERSION
 COPY --from=uv /uv /usr/local/bin/uv
@@ -45,6 +45,11 @@ COPY image/patch-ldap.py /tmp/patch-ldap.py
 RUN /app/code/venv/bin/python /tmp/patch-ldap.py \
       /app/code/venv/lib/python3.15/site-packages/docassemble/webapp/users/forms.py
 
+# ADR 0010: API key permissions are read consistently.
+COPY image/patch-apikeys.py /tmp/patch-apikeys.py
+RUN /app/code/venv/bin/python /tmp/patch-apikeys.py \
+      /app/code/venv/lib/python3.15/site-packages/docassemble/webapp/api
+
 # ADR 0006: the default PDF template's font becomes Tinos (Times New Roman cannot ship).
 COPY image/patch-pdf-font.py /tmp/patch-pdf-font.py
 RUN /app/code/venv/bin/python /tmp/patch-pdf-font.py \
@@ -69,7 +74,7 @@ RUN bad=$(find /app/code -name '*.so*' -type f -exec sh -c 'readelf -lW "$1" 2>/
 #     Google Fonts repository; the web-font mirrors serve 235-glyph WOFF2 subsets LaTeX cannot use.
 #   Source Serif 4 4.005R (OFL): a modern alternative authors can choose with `fontfamily:`.
 #   (STIX Two Text, the other alternative, comes from Ubuntu's fonts-stix in the runtime stage.)
-FROM docker.io/cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee AS fonts
+FROM docker.io/cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b AS fonts
 ARG TINOS_COMMIT=ba95515f1333efe9342c2ad988b9c2f6bef6dbad
 ARG TINOS_LICENCE_COMMIT=4106aab86ddefe26d58a69745e04ae9479d22993
 ARG SOURCE_SERIF_RELEASE=4.005R
@@ -90,7 +95,7 @@ RUN set -e; mkdir -p tinos source-serif-4; \
     cp /tmp/ss4/source-serif-4.005_Desktop/OTF/SourceSerif4-*.otf /tmp/ss4/source-serif-4.005_Desktop/LICENSE.md source-serif-4/
 
 # ---------------------------------------------------------------------------------------------------
-FROM docker.io/cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee
+FROM docker.io/cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b
 ARG DA_VERSION
 COPY --from=uv /uv /usr/local/bin/uv
 

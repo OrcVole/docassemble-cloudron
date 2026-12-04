@@ -6,8 +6,8 @@
   "changelog": "file://CHANGELOG.md",
   "postInstallMessage": "file://POSTINSTALL.md",
   "icon": "file://logo.png",
-  "version": "0.1.0",
-  "upstreamVersion": "1.10.15",
+  "version": "0.1.1",
+  "upstreamVersion": "1.10.16",
   "httpPort": 8000,
   "healthCheckPath": "/healthz",
   "memoryLimit": 4831838208,
@@ -65,5 +65,5 @@
   "mediaLinks": [
     "https://raw.githubusercontent.com/OrcVole/docassemble-cloudron/main/screenshots/interview.png"
   ],
-  "dockerImage": "ghcr.io/orcvole/docassemble-cloudron@sha256:2a10dc4b0d5b0d9bec720dbaf9d27739a436bb880e46aec059b81fd063fbc5a1"
+  "dockerImage": "ghcr.io/orcvole/docassemble-cloudron@sha256:d32e1df94df0b1aeef2f0968119581ffc31b11a0c108fbfa24799cb92a9775ea"
 }
