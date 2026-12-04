@@ -28,6 +28,8 @@ the registry digest was pulled on the same server and gave the same image id.
 | 3 update | from the published 0.1.0 with an add-on installed: secrets identical, row and file counts unchanged except one new `package` row (upstream's new dependency `lazy-importer`), `config.yml` changed only by the refreshed `ldap login`, add-on still imported, proof 1 passes |
 | 3 restore | in place: writes made after the backup rolled back (files 8 to 6, sessions 5 to 4, uploads 7 to 5); secrets identical |
 | 4 | idle 1,882 MiB; under 8 clients for 6 minutes 622 sessions completed, 0 failed; peak 3,431 MiB of 4,608 (anon 2,160, file 288); `memory.events` max 0, no OOM kill, no swap |
+| 5 | after publication: a fresh install from the public feed pulled the registry digest above, ran the same image id and answered `/healthz` 200 |
+| feed update | a standing 0.1.0 install updated through the public feed: 1.10.16, healthy, secrets unchanged, `config.yml` changed and one new `package` row as in gate 3, `test/gate1.py` 11 of 11, proof 1 passes |
 
 The peak is 74% of the cap against 69% on 0.1.0; anonymous memory after the load is about the same
 (2,160 against 2,190 MiB) and the difference in what is left is mostly reclaimable file cache (288
