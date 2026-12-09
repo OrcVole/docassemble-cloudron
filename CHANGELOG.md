@@ -1,3 +1,10 @@
+[0.1.2]
+* Upstream docassemble 1.10.16 to 1.10.20.
+* Security fix from upstream (1.10.19): a `next` address containing a backslash could get past the check that blocks links to other sites after sign-in.
+* Security hardening from upstream (1.10.18): several holes found by an AI code review were closed. Also in 1.10.18: the text-to-speech service may be left unconfigured, empty PDF annotations are handled, and the log rotation restarts the server less often.
+* Fixed in upstream 1.10.20: two-factor sign-in with an authenticator app.
+* Package patch: API key permissions are still read consistently (upstream unchanged).
+
 [0.1.1]
 * Upstream docassemble 1.10.15 to 1.10.16: upgraded Python dependencies (all but nltk), CodeMirror and jQuery.
 * If you installed third-party Python packages, upstream warns that you may meet dependency conflicts and that interviews may need updating.

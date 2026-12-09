@@ -5,7 +5,7 @@
 #            only /app/code is copied across, so no compiler ships.
 # The single bump point for an upstream release is DA_VERSION (mirrored as upstreamVersion).
 
-ARG DA_VERSION=1.10.16
+ARG DA_VERSION=1.10.20
 ARG PY_VERSION=3.15.2
 
 FROM ghcr.io/astral-sh/uv:0.13.7@sha256:96f40d3904aad8d0bd010539001d36c8e2188b981e1334471a90c4a1d93bb490 AS uv

@@ -7,7 +7,7 @@
 
 [Docassemble](https://docassemble.org) (MIT) runs guided interviews written in YAML and Python that
 produce letters, forms and PDFs. It is widely used in legal aid. This package runs docassemble
-**1.10.16** on Cloudron, built from `cloudron/base` and docassemble's published Python packages.
+**1.10.20** on Cloudron, built from `cloudron/base` and docassemble's published Python packages.
 
 ## How it is built
 
