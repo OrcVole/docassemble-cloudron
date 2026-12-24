@@ -47,9 +47,10 @@ channel is this app's own password-protected Redis, which only this app can reac
 - **Add-on packages must ship wheels** (the runtime image has no compiler), and must work with the
   library versions docassemble itself pins. An add-on that needs a different version of one of those
   libraries fails to install with a "read-only file system" error, and nothing changes.
-- **Two small code changes**, each offered upstream: the default PDF font is Tinos
-  ([ADR 0006](docs/decisions/0006-pdf-font-tinos.md)), and LDAP sign-in works with Cloudron's directory
-  ([ADR 0008](docs/decisions/0008-ldap-sign-in.md)). Two earlier ones (live help's Redis password, and two
+- **Three small code changes**, each reported upstream: the default PDF font is Tinos
+  ([ADR 0006](docs/decisions/0006-pdf-font-tinos.md)), LDAP sign-in works with Cloudron's directory
+  ([ADR 0008](docs/decisions/0008-ldap-sign-in.md)), and API key permissions are read consistently
+  ([ADR 0010](docs/decisions/0010-api-key-permissions.md)). Two earlier ones (live help's Redis password, and two
   background OCR bugs) are part of upstream since 1.10.22 and are no longer applied here.
 
 ## Fonts for PDFs
