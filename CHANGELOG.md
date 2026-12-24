@@ -1,3 +1,14 @@
+[0.1.3]
+* Upstream docassemble 1.10.20 to 1.10.24.
+* Security fix from upstream (1.10.24): sign-in with Auth0 or Azure now requires a verified email address. The package sets up neither.
+* Changed upstream (1.10.21, refined in 1.10.23): text typed by users is now filtered to remove Markdown as well as HTML, and `verbatim()` behaves differently when exporting to XLSX.
+* Changed upstream (1.10.22): live help uses websocket connections only, without the polling fallback. Gotenberg, if you configured it, is assumed to be version 9 (1.10.24).
+* Fixed upstream (1.10.24): the live help chat between a user and a monitor connects; in 0.1.2 it failed.
+* Database changes on the first start: a column recording the git commit of installed packages, and an index on stored sessions.
+* Two package patches are gone because upstream 1.10.22 carries the same fixes: the Redis password for live help, and the two background OCR bugs.
+* Package patch: API key permissions are still read consistently (upstream unchanged).
+* Base image cloudron/base 6.0.3.
+
 [0.1.2]
 * Upstream docassemble 1.10.16 to 1.10.20.
 * Security fix from upstream (1.10.19): a `next` address containing a backslash could get past the check that blocks links to other sites after sign-in.

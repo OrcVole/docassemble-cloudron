@@ -2,6 +2,9 @@
 
 - **Status:** accepted, 2026-11-07. Not a patch to docassemble: a small module of the package's own,
   loaded with Celery's `--include`.
+- **Note, 2026-12-24:** now redundant. Upstream commit `c91d4b537` (in 1.10.22) adds its own
+  `worker_process_init` handler doing the same `dispose(close=False)`. The module is kept unchanged in 0.1.3;
+  remove it in a later release.
 
 ## Context
 

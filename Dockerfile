@@ -5,13 +5,13 @@
 #            only /app/code is copied across, so no compiler ships.
 # The single bump point for an upstream release is DA_VERSION (mirrored as upstreamVersion).
 
-ARG DA_VERSION=1.10.20
+ARG DA_VERSION=1.10.24
 ARG PY_VERSION=3.15.2
 
 FROM ghcr.io/astral-sh/uv:0.13.7@sha256:96f40d3904aad8d0bd010539001d36c8e2188b981e1334471a90c4a1d93bb490 AS uv
 
 # ---------------------------------------------------------------------------------------------------
-FROM docker.io/cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b AS builder
+FROM docker.io/cloudron/base:6.0.3@sha256:ea744c8ea9444a4a04a5e73de8e9dff6e40c69f6c7d1992147e7674710d00979 AS builder
 ARG DA_VERSION
 ARG PY_VERSION
 COPY --from=uv /uv /usr/local/bin/uv
@@ -29,16 +29,6 @@ RUN uv python install "${PY_VERSION}" \
  && uv venv --seed --python "${PY_VERSION}" /app/code/venv \
  && uv pip install --python /app/code/venv/bin/python \
       "docassemble.base==${DA_VERSION}" "docassemble.webapp==${DA_VERSION}" "uWSGI==2.0.31"
-
-# ADR 0003: the websocket server must send the Redis password. Fails the build unless exactly the
-# three expected upstream lines are found.
-COPY image/patch-socketserver.py /tmp/patch-socketserver.py
-RUN /app/code/venv/bin/python /tmp/patch-socketserver.py \
-      /app/code/venv/lib/python3.15/site-packages/docassemble/webapp/socketserver.py
-
-# ADR 0007: two upstream bugs that stop background OCR returning text.
-COPY image/patch-ocr.py /tmp/patch-ocr.py
-RUN /app/code/venv/bin/python /tmp/patch-ocr.py /app/code/venv/lib/python3.15/site-packages
 
 # ADR 0008: LDAP sign-in with Cloudron's ldap addon (no WhoAmI there; anonymous binds refused).
 COPY image/patch-ldap.py /tmp/patch-ldap.py
@@ -74,7 +64,7 @@ RUN bad=$(find /app/code -name '*.so*' -type f -exec sh -c 'readelf -lW "$1" 2>/
 #     Google Fonts repository; the web-font mirrors serve 235-glyph WOFF2 subsets LaTeX cannot use.
 #   Source Serif 4 4.005R (OFL): a modern alternative authors can choose with `fontfamily:`.
 #   (STIX Two Text, the other alternative, comes from Ubuntu's fonts-stix in the runtime stage.)
-FROM docker.io/cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b AS fonts
+FROM docker.io/cloudron/base:6.0.3@sha256:ea744c8ea9444a4a04a5e73de8e9dff6e40c69f6c7d1992147e7674710d00979 AS fonts
 ARG TINOS_COMMIT=ba95515f1333efe9342c2ad988b9c2f6bef6dbad
 ARG TINOS_LICENCE_COMMIT=4106aab86ddefe26d58a69745e04ae9479d22993
 ARG SOURCE_SERIF_RELEASE=4.005R
@@ -95,7 +85,7 @@ RUN set -e; mkdir -p tinos source-serif-4; \
     cp /tmp/ss4/source-serif-4.005_Desktop/OTF/SourceSerif4-*.otf /tmp/ss4/source-serif-4.005_Desktop/LICENSE.md source-serif-4/
 
 # ---------------------------------------------------------------------------------------------------
-FROM docker.io/cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b
+FROM docker.io/cloudron/base:6.0.3@sha256:ea744c8ea9444a4a04a5e73de8e9dff6e40c69f6c7d1992147e7674710d00979
 ARG DA_VERSION
 COPY --from=uv /uv /usr/local/bin/uv
 
@@ -140,7 +130,8 @@ COPY bin/ /app/code/bin/
 COPY start.sh /app/code/start.sh
 RUN chmod +x /app/code/start.sh /app/code/bin/*
 
-# Build gate: the packaged interpreter, docassemble, the patch and the add-on path are all present.
+# Build gate: the packaged interpreter, docassemble and the add-on path are all present, and upstream's websocket
+# server still sends the Redis password (ADR 0003, carried upstream since 1.10.22).
 RUN /app/code/venv/bin/python -c "import docassemble.base, docassemble.webapp, ldap, psycopg2, celery, pyzbar.pyzbar, cloudron_celery_fork" \
  && /app/code/venv/bin/uwsgi --version \
  && mkdir -p /app/data/packages/lib/python3.15/site-packages \

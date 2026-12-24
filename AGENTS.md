@@ -7,7 +7,7 @@ concrete reason found on a running box. **The box is the authority, not the docs
 ## What this package is
 
 Docassemble's web application, background workers and helper daemons, installed from PyPI into a
-uv-managed CPython 3.15 environment on `cloudron/base:6.0.2`, with every stateful service supplied by
+uv-managed CPython 3.15 environment on `cloudron/base:6.0.3`, with every stateful service supplied by
 Cloudron addons. ADR 0001 explains why this replaces the v0.1 package.
 
 Topology (planned; each row is proven at the gates before it is called done), all logging to stdout:
@@ -28,8 +28,7 @@ Not included: RabbitMQ, exim4, syslog-ng, Apache, certbot, upstream's cron and w
 ## Golden rules
 
 1. **Conformance to the Cloudron contract first.** Adapt the runtime environment, not the application.
-   **Recorded exceptions, each guarded at build time and reported upstream:** ADR 0003 (websocket
-   Redis authentication), ADR 0006 (default PDF font), ADR 0007 (two OCR bugs), ADR 0008 (LDAP sign-in),
+   **Recorded exceptions, each guarded at build time and reported upstream:** ADR 0006 (default PDF font), ADR 0008 (LDAP sign-in),
    ADR 0010 (API key permissions). ADR 0009 (fork-safe Celery
    connections) adds a module of our own rather than changing docassemble's code. Any further patch
    needs its own ADR, a build-time guard, and an upstream report.
@@ -99,4 +98,5 @@ an **in-place** restore rolls back: count interviews and sessions, add some, res
 ## Future compatibility
 
 The single bump point is the docassemble build argument. Database migrations run through Alembic on
-every start. The ADR 0003 patch is re-checked automatically by its build guard.
+every start. ADR 0003 and 0007 are superseded by upstream (1.10.22); the build still checks that the websocket
+server sends the Redis password.

@@ -16,6 +16,8 @@ publish/subscribe channels fail with `NOAUTH`. Suggested fix: import `redis_pass
 `redis_username` and `ssl_opts` from `daredis` and pass them in the three calls. This package carries
 that change as a patch (ADR 0003) until a release includes it.
 
+**Fixed upstream in 1.10.22** (`dce0651df`); the patch is removed. Thank you.
+
 ## 2. A `packages` prefix outside the virtual environment is never importable
 
 `update.py` installs add-ons with `pip install --prefix=<packages>`, but nothing adds
@@ -33,6 +35,8 @@ calls the task itself. 1.9.0 had `worker_controller.util.ocr_finalize(...)`; the
 as `do_ocr_finalize`. Symptom: `ocr_file_in_background()` returns `QueuePool limit of size 5 overflow 10
 reached`. Fix: `content=do_ocr_finalize(*pargs, **kwargs)`.
 
+**Fixed upstream in 1.10.22** (`8d994fe85`); the patch is removed. Thank you.
+
 ## 4. `ocr_page` passes a pixel size to `pdftoppm -r` (bug, 1.9.0 or earlier)
 
 Reported 2026-11-07: https://github.com/jhpyle/docassemble/issues/1017
@@ -42,6 +46,8 @@ Reported 2026-11-07: https://github.com/jhpyle/docassemble/issues/1017
 `pdftoppm -r`, so 300 becomes 3300 dpi; poppler refuses the allocation, exits 0 and writes a 1x1 PNG, and
 OCR returns nothing. Fix: `-scale-to` in that call. Visible with PDFs an interview assembles (no
 pre-rendered pages), not usually with uploads.
+
+**Fixed upstream in 1.10.22** (`e7f1cf975`); the patch is removed. Thank you.
 
 ## 5. The default LaTeX template requires Times New Roman by name
 
@@ -72,6 +78,8 @@ minutes); 0 in 598 after the fix. Suggested fix, SQLAlchemy's documented pattern
         for engine in (all SQLAlchemy engines): engine.dispose(close=False)
 
 This package does it from outside (ADR 0009).
+
+**Fixed upstream in 1.10.22** (`c91d4b537`). Thank you.
 
 ## 8. Small documentation gaps met while packaging
 

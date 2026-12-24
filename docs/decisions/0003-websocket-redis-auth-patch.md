@@ -1,7 +1,9 @@
 # 0003. Patch the websocket server to authenticate to Redis
 
-- **Status:** accepted, 2026-11-07. The one deliberate exception to "never patch the application"
-  (AGENTS.md, golden rule 1).
+- **Status:** superseded, 2026-12-24, by upstream 1.10.24: upstream commit `dce0651df` (in 1.10.22) passes the
+  password, username and TLS options exactly as this patch did. `patch-socketserver.py` is removed; the build still
+  checks that `socketserver.py` sends the password. Was: accepted, 2026-11-07, the one deliberate exception to
+  "never patch the application" (AGENTS.md, golden rule 1).
 
 ## Context
 

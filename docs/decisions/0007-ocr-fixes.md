@@ -1,6 +1,8 @@
 # 0007. Fix two upstream bugs that stop background OCR returning text
 
-- **Status:** accepted, 2026-11-07. Third recorded exception to "never patch the application".
+- **Status:** superseded, 2026-12-24, by upstream 1.10.24: upstream commits `8d994fe85` (recursion) and `e7f1cf975`
+  (`-scale-to`), both in 1.10.22, make the same two changes. `patch-ocr.py` is removed. Was: accepted, 2026-11-07,
+  third recorded exception to "never patch the application".
 
 ## Context
 

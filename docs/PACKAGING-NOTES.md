@@ -4,6 +4,12 @@ Anonymised. Box-specific detail lives in the maintainer's local notes, not here.
 
 ---
 
+## 2026-12-24: 0.1.3, docassemble 1.10.24 on base 6.0.3
+
+**Changed:** upstream 1.10.20 to 1.10.24; `cloudron/base` 6.0.2 to 6.0.3. `patch-socketserver.py` and `patch-ocr.py`
+removed: upstream 1.10.22 makes the same changes, so both build guards failed, as designed. ADR 0009's module is
+now redundant and kept for this release.
+
 ## 2026-12-04: 0.1.1, docassemble 1.10.16 on base 6.0.2
 
 **Changed:** upstream 1.10.15 to 1.10.16; `cloudron/base` 6.0.1 to 6.0.2; ADR 0010 (API key

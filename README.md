@@ -7,7 +7,7 @@
 
 [Docassemble](https://docassemble.org) (MIT) runs guided interviews written in YAML and Python that
 produce letters, forms and PDFs. It is widely used in legal aid. This package runs docassemble
-**1.10.20** on Cloudron, built from `cloudron/base` and docassemble's published Python packages.
+**1.10.24** on Cloudron, built from `cloudron/base` and docassemble's published Python packages.
 
 ## How it is built
 
@@ -47,11 +47,10 @@ channel is this app's own password-protected Redis, which only this app can reac
 - **Add-on packages must ship wheels** (the runtime image has no compiler), and must work with the
   library versions docassemble itself pins. An add-on that needs a different version of one of those
   libraries fails to install with a "read-only file system" error, and nothing changes.
-- **Four small code changes**, each offered upstream: live help sends the Redis password
-  ([ADR 0003](docs/decisions/0003-websocket-redis-auth-patch.md)), the default PDF font is Tinos
-  ([ADR 0006](docs/decisions/0006-pdf-font-tinos.md)), and two bugs that stopped background OCR
-  returning text are fixed ([ADR 0007](docs/decisions/0007-ocr-fixes.md)), and LDAP sign-in works with
-  Cloudron's directory ([ADR 0008](docs/decisions/0008-ldap-sign-in.md)).
+- **Two small code changes**, each offered upstream: the default PDF font is Tinos
+  ([ADR 0006](docs/decisions/0006-pdf-font-tinos.md)), and LDAP sign-in works with Cloudron's directory
+  ([ADR 0008](docs/decisions/0008-ldap-sign-in.md)). Two earlier ones (live help's Redis password, and two
+  background OCR bugs) are part of upstream since 1.10.22 and are no longer applied here.
 
 ## Fonts for PDFs
 
